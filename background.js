@@ -1,8 +1,8 @@
 // Always-loaded hidden page. Receives rolls from the browser extension.
 // If Dice+ is in the room, it rolls real 3D dice through Dice+'s extension API.
 // Otherwise it shares the roll the sheet already made.
-import OBR from "./obr-sdk.js?v=142";
-import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=142";
+import OBR from "./obr-sdk.js?v=150";
+import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=150";
 
 const SOURCE = "com.mythbear.dice";          // our id for Dice+ replies
 const DP_READY = "dice-plus/isReady";
@@ -72,23 +72,24 @@ function rollWithDicePlus(notation, rollAs, me) {
 // Turn a Dice+ result into the same "part" shape the sheet uses.
 function partFromDicePlus(sheetPart, res) {
   const groups = (res && res.result && res.result.groups) || [];
-  const dice = [];
+  const dice = [], dropped = [];
   let natD20 = null;
   for (const g of groups) {
     for (const d of g.dice || []) {
-      if (d && d.kept === false) continue;
       const value = typeof d === "number" ? d : d && d.value;
       if (typeof value !== "number") continue;
+      if (d && d.kept === false) { dropped.push(value); continue; }   // e.g. the low die on advantage
       dice.push(value);
       if (natD20 === null && ((d && d.diceType) || g.diceType) === "d20") natD20 = value;
     }
   }
   const total = Number(res.result.totalValue);
   const part = {
-    formula: sheetPart.notation || sheetPart.formula,
+    formula: sheetPart.formula,   // same wording the sheet shows, e.g. 1d20+3+2
     dice,
     total: Number.isFinite(total) ? total : sheetPart.total,
   };
+  if (dropped.length) part.dropped = dropped;
   if (sheetPart.label) part.label = sheetPart.label;
   if (sheetPart.critText) part.critText = sheetPart.critText;
   if (natD20 !== null) {

@@ -30,7 +30,8 @@ export function isValidRoll(r) {
     r.parts.every((p) => p && typeof p.total === "number" && Number.isFinite(p.total) &&
       str(p.formula, 60) && (p.label === undefined || str(p.label, 30)) &&
       (p.critText === undefined || str(p.critText, 12)) &&
-      Array.isArray(p.dice) && p.dice.length <= 100 && p.dice.every((d) => typeof d === "number"));
+      Array.isArray(p.dice) && p.dice.length <= 100 && p.dice.every((d) => typeof d === "number") &&
+      (p.dropped === undefined || (Array.isArray(p.dropped) && p.dropped.length <= 10 && p.dropped.every((d) => typeof d === "number"))));
 }
 
 export function summary(r) {

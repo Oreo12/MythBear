@@ -1,5 +1,5 @@
-import OBR from "./obr-sdk.js?v=142";
-import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=142";
+import OBR from "./obr-sdk.js?v=150";
+import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=150";
 
 const logEl = document.getElementById("log");
 
@@ -27,7 +27,8 @@ function render() {
     for (const p of r.parts) {
       const row = el("div", "part");
       row.append(el("span", "total", (p.label ? p.label + ": " : "") + p.total));
-      row.append(el("span", "detail", `${p.formula} → [${p.dice.join(", ")}]`));
+      const dropped = Array.isArray(p.dropped) && p.dropped.length ? `, dropped ${p.dropped.join(", ")}` : "";
+      row.append(el("span", "detail", `${p.formula} → [${p.dice.join(", ")}]${dropped}`));
       if (p.crit) row.append(el("span", "crit", p.critText || "THREAT"));
       if (p.fumble) row.append(el("span", "fumble", "NAT 1"));
       li.append(row);
@@ -49,7 +50,7 @@ OBR.onReady(() => {
     OBR.broadcast.sendMessage(CHANNEL, {
       character: "Test", label: "Plain d20", time: Date.now(),
       player: await OBR.player.getName(), color: await OBR.player.getColor(),
-      parts: [{ formula: "1d20", dice: [d], total: d, crit: d === 20, fumble: d === 1 }],
+      parts: [{ formula: "1d20", dice: [d], total: d, crit: d === 20, critText: "NAT 20", fumble: d === 1 }],
     }, { destination: "ALL" });
   };
 });

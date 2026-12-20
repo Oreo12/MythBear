@@ -45,18 +45,18 @@ This also works in Edge, Brave, Opera and other Chromium browsers. After updatin
 
 Have your Owlbear room open in one tab and your Myth-Weavers sheet in another, then click a 🎲 on the sheet. Damage buttons are red.
 
-The **MythBear panel** in the corner of the sheet shows each roll and whether it reached Owlbear. The **Situational bonus** box is added to every roll until you set it back to 0. On 5e sheets, the panel also has a **Normal / Adv / Dis** switch.
+The **MythBear panel** in the corner of the sheet shows each roll and whether it reached Owlbear. The **Situational bonus** box is added to every roll until you set it back to 0. On 5e sheets, the panel also has a **Normal / Adv / Dis** switch; it goes back to Normal after each roll. While a roll is in Owlbear, the panel shows "Rolling…" and then the final result.
 
 | System | What gets a 🎲 | Extras |
 |---|---|---|
-| Pathfinder 1e / D&D 3.5e | Ability checks (uses the temporary modifier if filled in), initiative, saves, melee/ranged, CMB (PF) or grapple (3.5), every skill, weapon attack and damage | Iterative attacks (`+8/+3`) roll each attack; crit threats use the weapon's Crit range |
+| Pathfinder 1e (both layouts) / D&D 3.5e | Ability checks (uses the temporary modifier if filled in), initiative, saves, melee/ranged, CMB (PF) or grapple (3.5), every skill, weapon attack and damage | Iterative attacks (`+8/+3`) roll each attack; crit threats use the weapon's Crit range |
 | D&D 5e (and 5.5e) | Ability checks, saves, all 18 skills, initiative, weapon attack and damage | Advantage/disadvantage rolls 2d20 and keeps one; natural 20s are flagged |
 | Pathfinder 2e | Perception, saves, every skill, strikes, strike damage | Three buttons per strike (🎲1 / 2 / 3) for the 1st, 2nd and 3rd attack: −5/−10, or −4/−8 if the traits say *agile*. Damage adds the strike's ability mod |
 | Starfinder | Ability checks, initiative, saves, melee/ranged/thrown, every skill, weapon attack and damage | Crits on a natural 20 |
 
 Damage boxes are read up to the first word, so `2d4 vs undead` rolls 2d4. To keep the table from freezing, a damage roll can have at most 40 dice, from d2 to d100.
 
-Built and tested against each system's default "Anvil" layout. The "Classic" layouts may use different fields; if a Classic sheet gets no buttons, that's why. Other systems get no buttons yet. To add one, write a profile in `chrome-extension/profiles.js`.
+Pathfinder 1e works in both its classic layout and the newer "Pathfinder [Experimental]" layout. The other systems were built and tested on their default "Anvil" layout; their "Classic" layouts may use different fields, so a Classic sheet that gets no buttons is why. Blank skill rows don't get a button. Other systems get no buttons yet. To add one, write a profile in `chrome-extension/profiles.js`.
 
 ## 3D dice with Dice+ (optional)
 
