@@ -3,10 +3,19 @@
 import OBR from "./obr-sdk.js";
 import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js";
 
+function isOwlbearOrigin(origin) {
+  try {
+    const u = new URL(origin);
+    const h = u.hostname;
+    return u.protocol === "https:" && (h === "owlbear.rodeo" || h.endsWith(".owlbear.rodeo") ||
+      h === "owlbear.app" || h.endsWith(".owlbear.app"));
+  } catch (e) { return false; }
+}
+
 OBR.onReady(async () => {
   // A roll from this player's own Myth-Weavers tab (relayed by the browser extension).
   window.addEventListener("message", async (event) => {
-    if (event.origin !== "https://www.owlbear.rodeo") return;
+    if (!isOwlbearOrigin(event.origin)) return;
     const data = event.data;
     if (!data || data.type !== "mw-owlbear-roll" || !isValidRoll(data.roll)) return;
 
