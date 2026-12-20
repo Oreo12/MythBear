@@ -1,5 +1,5 @@
-import OBR from "./obr-sdk.js?v=121";
-import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=121";
+import OBR from "./obr-sdk.js?v=130";
+import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=130";
 
 const logEl = document.getElementById("log");
 
@@ -19,7 +19,7 @@ function render() {
   }
   for (const r of log) {
     const li = el("li");
-    if (r.color) li.style.borderLeftColor = r.color;
+    if (typeof r.color === "string" && /^#[0-9a-f]{3,8}$/i.test(r.color)) li.style.borderLeftColor = r.color;
     const when = new Date(r.time || Date.now()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     li.append(el("div", "who", `${r.character}${r.player ? " (" + r.player + ")" : ""} · ${when}`));
     li.append(el("div", "label", r.label + (r.via === "dice+" ? "  · Dice+" : "")));
