@@ -1,5 +1,8 @@
-export const CHANNEL = "com.mythweavers-dice/roll";
-export const LOG_KEY = "mw-dice-log";
+export const CHANNEL = "com.mythbear.dice/roll";
+export const LOG_KEY = "mythbear-log";
+
+// Drop the log saved under the name older versions used.
+try { localStorage.removeItem("mw-dice-log"); } catch (e) {}
 const LOG_MAX = 60;
 
 export function readLog() {

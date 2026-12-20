@@ -1,5 +1,5 @@
-import OBR from "./obr-sdk.js?v=140";
-import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=140";
+import OBR from "./obr-sdk.js?v=142";
+import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=142";
 
 const logEl = document.getElementById("log");
 
@@ -36,7 +36,7 @@ function render() {
   }
 }
 
-OBR.onReady(async () => {
+OBR.onReady(() => {
   render();
   // The background page writes new rolls to localStorage; refresh when it does.
   window.addEventListener("storage", (e) => { if (e.key === LOG_KEY || e.key === null) render(); });
@@ -47,7 +47,7 @@ OBR.onReady(async () => {
   document.getElementById("test").onclick = async () => {
     const d = Math.floor(Math.random() * 20) + 1;
     OBR.broadcast.sendMessage(CHANNEL, {
-      v: 1, character: "Test", label: "Plain d20", kind: "check", time: Date.now(),
+      character: "Test", label: "Plain d20", time: Date.now(),
       player: await OBR.player.getName(), color: await OBR.player.getColor(),
       parts: [{ formula: "1d20", dice: [d], total: d, crit: d === 20, fumble: d === 1 }],
     }, { destination: "ALL" });

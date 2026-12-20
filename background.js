@@ -1,8 +1,8 @@
 // Always-loaded hidden page. Receives rolls from the browser extension.
 // If Dice+ is in the room, it rolls real 3D dice through Dice+'s extension API.
 // Otherwise it shares the roll the sheet already made.
-import OBR from "./obr-sdk.js?v=140";
-import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=140";
+import OBR from "./obr-sdk.js?v=142";
+import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=142";
 
 const SOURCE = "com.mythbear.dice";          // our id for Dice+ replies
 const DP_READY = "dice-plus/isReady";
@@ -19,6 +19,19 @@ function isOwlbearOrigin(origin) {
     return u.protocol === "https:" && (h === "owlbear.rodeo" || h.endsWith(".owlbear.rodeo") ||
       h === "owlbear.app" || h.endsWith(".owlbear.app"));
   } catch (e) { return false; }
+}
+
+// Dice+ notation we're willing to send for the whole room to roll:
+// short, only dice/numbers/+/- (and kh1/kl1 for 5e advantage), at most 40 dice, d2..d100.
+function safeNotation(n) {
+  if (typeof n !== "string" || n.length > 40 || !/^(\d*d\d+(k[hl]1)?|\d+)([+-](\d*d\d+|\d+))*$/i.test(n)) return false;
+  let dice = 0;
+  for (const m of n.matchAll(/(\d*)d(\d+)/gi)) {
+    const count = parseInt(m[1] || "1", 10), sides = parseInt(m[2], 10);
+    if (sides < 2 || sides > 100) return false;
+    dice += count;
+  }
+  return dice >= 1 && dice <= 40;
 }
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
@@ -115,7 +128,7 @@ OBR.onReady(async () => {
     try { me.name = await OBR.player.getName(); roll.player = me.name; } catch (e) {}
     try { roll.color = await OBR.player.getColor(); } catch (e) {}
 
-    if (roll.parts.every((p) => p.notation) && await diceReady()) {
+    if (roll.parts.every((p) => safeNotation(p.notation)) && await diceReady()) {
       try {
         const parts = [];
         for (const p of roll.parts) {   // one at a time, so iterative attacks roll in order
