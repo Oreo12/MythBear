@@ -132,6 +132,11 @@ OBR.onReady(async () => {
 
     // "ALL" delivers to everyone in the room, including this player.
     OBR.broadcast.sendMessage(CHANNEL, roll, { destination: "ALL" });
+
+    // Tell this player's sheet the final numbers (the browser extension listens on the Owlbear page).
+    if (roll.rollId) {
+      try { window.top.postMessage({ type: "mw-owlbear-result", roll }, "*"); } catch (e) {}
+    }
   });
 
   // A roll from anyone in the room: log it, and pop up a notification.
