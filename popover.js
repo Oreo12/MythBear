@@ -1,5 +1,5 @@
-import OBR from "./obr-sdk.js";
-import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js";
+import OBR from "./obr-sdk.js?v=121";
+import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=121";
 
 const logEl = document.getElementById("log");
 
