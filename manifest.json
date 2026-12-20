@@ -1,6 +1,6 @@
 {
   "name": "Myth-Weavers Dice",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "manifest_version": 1,
   "description": "Shows rolls made on Myth-Weavers Pathfinder 1e sheets to everyone in the room.",
   "author": "Matthew Branham",
