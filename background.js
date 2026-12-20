@@ -1,8 +1,8 @@
 // Always-loaded hidden page. Receives rolls from the browser extension.
 // If Dice+ is in the room, it rolls real 3D dice through Dice+'s extension API.
 // Otherwise it shares the roll the sheet already made.
-import OBR from "./obr-sdk.js?v=150";
-import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=150";
+import OBR from "./obr-sdk.js?v=153";
+import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=153";
 
 const SOURCE = "com.mythbear.dice";          // our id for Dice+ replies
 const DP_READY = "dice-plus/isReady";
@@ -69,7 +69,9 @@ function rollWithDicePlus(notation, rollAs, me) {
   });
 }
 
-// Turn a Dice+ result into the same "part" shape the sheet uses.
+// Turn a Dice+ result into the same "part" shape the sheet uses. Any extension in the room
+// can see a roll's id, so a reply that doesn't look like a real Dice+ result throws, and the
+// caller falls back to the sheet's own roll.
 function partFromDicePlus(sheetPart, res) {
   const groups = (res && res.result && res.result.groups) || [];
   const dice = [], dropped = [];
@@ -77,17 +79,20 @@ function partFromDicePlus(sheetPart, res) {
   for (const g of groups) {
     for (const d of g.dice || []) {
       const value = typeof d === "number" ? d : d && d.value;
-      if (typeof value !== "number") continue;
+      if (!Number.isFinite(value)) continue;
       if (d && d.kept === false) { dropped.push(value); continue; }   // e.g. the low die on advantage
       dice.push(value);
       if (natD20 === null && ((d && d.diceType) || g.diceType) === "d20") natD20 = value;
     }
   }
   const total = Number(res.result.totalValue);
+  if (!Number.isFinite(total) || dice.length < 1 || dice.length > 40 || dropped.length > 10) {
+    throw new Error("Unexpected Dice+ result");
+  }
   const part = {
     formula: sheetPart.formula,   // same wording the sheet shows, e.g. 1d20+3+2
     dice,
-    total: Number.isFinite(total) ? total : sheetPart.total,
+    total,
   };
   if (dropped.length) part.dropped = dropped;
   if (sheetPart.label) part.label = sheetPart.label;

@@ -27,11 +27,11 @@ export function isValidRoll(r) {
   return !!r && typeof r === "object" && str(r.label, 80) && str(r.character, 60) &&
     (r.player === undefined || str(r.player, 60)) && (r.note === undefined || str(r.note, 120)) &&
     Array.isArray(r.parts) && r.parts.length > 0 && r.parts.length <= 8 &&
-    r.parts.every((p) => p && typeof p.total === "number" && Number.isFinite(p.total) &&
+    r.parts.every((p) => p && Number.isFinite(p.total) &&
       str(p.formula, 60) && (p.label === undefined || str(p.label, 30)) &&
       (p.critText === undefined || str(p.critText, 12)) &&
-      Array.isArray(p.dice) && p.dice.length <= 100 && p.dice.every((d) => typeof d === "number") &&
-      (p.dropped === undefined || (Array.isArray(p.dropped) && p.dropped.length <= 10 && p.dropped.every((d) => typeof d === "number"))));
+      Array.isArray(p.dice) && p.dice.length <= 100 && p.dice.every(Number.isFinite) &&
+      (p.dropped === undefined || (Array.isArray(p.dropped) && p.dropped.length <= 10 && p.dropped.every(Number.isFinite))));
 }
 
 export function summary(r) {
