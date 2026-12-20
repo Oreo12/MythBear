@@ -1,6 +1,6 @@
 # Myth-Weavers → Owlbear Rodeo Dice
 
-Click a 🎲 next to any value on a Myth-Weavers **Pathfinder 1e** sheet. The roll shows up in your Owlbear Rodeo room as a pop-up for everyone, plus a shared roll log.
+Click a 🎲 next to any value on a Myth-Weavers sheet for **Pathfinder 1e, Pathfinder 2e, D&D 5e (also used for 5.5e/2024), D&D 3.5e or Starfinder**. The roll shows up in your Owlbear Rodeo room as a pop-up for everyone, plus a shared roll log.
 
 There are two parts:
 
@@ -59,6 +59,17 @@ If the **Dice+** extension (from the Owlbear extension store) is turned on in th
 - If Dice+ isn't in the room, or fails, MythBear quietly uses the roll the sheet made instead.
 
 The GM turns Dice+ on in the room the same way as MythBear. Nothing else to set up.
+
+## Per-system notes
+
+| System | What gets a 🎲 | Extras |
+|---|---|---|
+| Pathfinder 1e / D&D 3.5e | Ability mods, initiative, saves, melee/ranged, CMB (PF) or grapple (3.5), every skill, weapon attack and damage | Iterative attacks (`+8/+3`) roll each attack; crit threat range from the Crit box |
+| D&D 5e (and 5.5e) | Ability checks, saves, all 18 skills, initiative, weapon attack and damage | **Normal / Adv / Dis** toggle in the panel (rolls 2d20 and keeps one); natural 20 flagged |
+| Pathfinder 2e | Perception, Fortitude/Reflex/Will, every skill, strikes, strike damage | Three buttons per strike: **🎲1 / 2 / 3** for the 1st, 2nd and 3rd attack (−5/−10, or −4/−8 if the traits say *agile*); damage adds the strike's ability mod |
+| Starfinder | Ability checks, initiative, saves, melee/ranged/thrown, every skill, weapon attack and damage | Crits on a natural 20 |
+
+Built and tested against each system's default "Anvil" layout. The "Classic" layouts may use different fields; if a Classic sheet gets no buttons, tell me. Other systems get no buttons yet: add a profile to `chrome-extension/profiles.js`.
 
 ## Troubleshooting
 

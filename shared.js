@@ -26,13 +26,14 @@ export function isValidRoll(r) {
     Array.isArray(r.parts) && r.parts.length > 0 && r.parts.length <= 8 &&
     r.parts.every((p) => p && typeof p.total === "number" && Number.isFinite(p.total) &&
       str(p.formula, 60) && (p.label === undefined || str(p.label, 30)) &&
+      (p.critText === undefined || str(p.critText, 12)) &&
       Array.isArray(p.dice) && p.dice.length <= 100 && p.dice.every((d) => typeof d === "number"));
 }
 
 export function summary(r) {
   const parts = r.parts.map((p) => {
     let s = String(p.total);
-    if (p.crit) s += " (threat!)";
+    if (p.crit) s += ` (${(p.critText || "threat").toLowerCase()}!)`;
     if (p.fumble) s += " (nat 1)";
     return (p.label ? p.label + " " : "") + s;
   });

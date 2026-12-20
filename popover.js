@@ -1,5 +1,5 @@
-import OBR from "./obr-sdk.js?v=130";
-import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=130";
+import OBR from "./obr-sdk.js?v=140";
+import { CHANNEL, LOG_KEY, readLog, clearLog } from "./shared.js?v=140";
 
 const logEl = document.getElementById("log");
 
@@ -28,7 +28,7 @@ function render() {
       const row = el("div", "part");
       row.append(el("span", "total", (p.label ? p.label + ": " : "") + p.total));
       row.append(el("span", "detail", `${p.formula} → [${p.dice.join(", ")}]`));
-      if (p.crit) row.append(el("span", "crit", "THREAT"));
+      if (p.crit) row.append(el("span", "crit", p.critText || "THREAT"));
       if (p.fumble) row.append(el("span", "fumble", "NAT 1"));
       li.append(row);
     }
