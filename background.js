@@ -1,8 +1,8 @@
 // Always-loaded hidden page. Receives rolls from the browser extension.
 // If Dice+ is in the room, it rolls real 3D dice through Dice+'s extension API.
 // Otherwise it shares the roll the sheet already made.
-import OBR from "./obr-sdk.js?v=153";
-import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=153";
+import OBR from "./obr-sdk.js?v=155";
+import { CHANNEL, appendLog, isValidRoll, summary } from "./shared.js?v=155";
 
 const SOURCE = "com.mythbear.dice";          // our id for Dice+ replies
 const DP_READY = "dice-plus/isReady";

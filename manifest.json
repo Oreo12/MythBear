@@ -1,15 +1,16 @@
 {
   "name": "MythBear",
-  "version": "1.5.3",
+  "version": "1.5.5",
   "manifest_version": 1,
   "description": "Shows rolls from Myth-Weavers sheets (PF1e, PF2e, D&D 5e, D&D 3.5e, Starfinder) to everyone in the room.",
   "author": "Matthew Branham",
-  "icon": "/MythBear/icon.svg?v=153",
-  "background_url": "/MythBear/background.html?v=153",
+  "homepage_url": "https://github.com/oreo12/MythBear",
+  "icon": "/MythBear/icon.svg?v=155",
+  "background_url": "/MythBear/background.html?v=155",
   "action": {
     "title": "MythBear",
-    "icon": "/MythBear/icon.svg?v=153",
-    "popover": "/MythBear/popover.html?v=153",
+    "icon": "/MythBear/icon.svg?v=155",
+    "popover": "/MythBear/popover.html?v=155",
     "width": 340,
     "height": 480
   }

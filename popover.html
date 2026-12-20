@@ -11,6 +11,11 @@
   header h1 { font-size: 15px; margin: 0; flex: 1; }
   button { font: inherit; padding: 3px 8px; border-radius: 6px; border: 1px solid #555; background: #333; color: #eee; cursor: pointer; }
   button:hover { background: #444; }
+  header { gap: 6px; }
+  header h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  a.help { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: none;
+           border-radius: 50%; border: 1px solid #555; background: #333; color: #eee; text-decoration: none; font-weight: 700; font-size: 13px; }
+  a.help:hover { background: #444; }
   #log { list-style: none; margin: 0; padding: 0 8px 8px; overflow-y: auto; height: calc(100vh - 48px); box-sizing: border-box; }
   #log li { background: rgba(255,255,255,.06); border-left: 4px solid #888; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
   .who { font-size: 11px; color: #aaa; }
@@ -28,8 +33,9 @@
   <h1>🎲 MythBear</h1>
   <button id="test" title="Send a plain d20 to the room to check everything works">Test d20</button>
   <button id="clear" title="Clear your copy of the log">Clear</button>
+  <a class="help" href="https://github.com/oreo12/MythBear" target="_blank" rel="noopener noreferrer" title="Help and setup (opens the MythBear GitHub page)">?</a>
 </header>
 <ul id="log"></ul>
-<script type="module" src="popover.js?v=153"></script>
+<script type="module" src="popover.js?v=155"></script>
 </body>
 </html>
