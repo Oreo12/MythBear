@@ -1,15 +1,15 @@
 {
-  "name": "Myth-Weavers Dice",
-  "version": "1.2.2",
+  "name": "MythBear",
+  "version": "1.2.3",
   "manifest_version": 1,
   "description": "Shows rolls made on Myth-Weavers Pathfinder 1e sheets to everyone in the room.",
   "author": "Matthew Branham",
   "icon": "/MythBear/icon.svg?v=122",
-  "background_url": "/MythBear/background.html?v=121",
+  "background_url": "/MythBear/background.html?v=123",
   "action": {
-    "title": "Myth-Weavers Dice",
+    "title": "MythBear",
     "icon": "/MythBear/icon.svg?v=122",
-    "popover": "/MythBear/popover.html?v=121",
+    "popover": "/MythBear/popover.html?v=123",
     "width": 340,
     "height": 480
   }
