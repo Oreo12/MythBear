@@ -22,7 +22,8 @@ function render() {
     if (r.color) li.style.borderLeftColor = r.color;
     const when = new Date(r.time || Date.now()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     li.append(el("div", "who", `${r.character}${r.player ? " (" + r.player + ")" : ""} · ${when}`));
-    li.append(el("div", "label", r.label));
+    li.append(el("div", "label", r.label + (r.via === "dice+" ? "  · Dice+" : "")));
+    if (r.note) li.append(el("div", "who", r.note));
     for (const p of r.parts) {
       const row = el("div", "part");
       row.append(el("span", "total", (p.label ? p.label + ": " : "") + p.total));
